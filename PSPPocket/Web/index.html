@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>PSP Pocket — Giả lập PSP Web cho iOS &amp; Máy tính</title>
+<meta name="theme-color" content="#0B0D11" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="PSP Pocket" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/s-1290x2796.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/s-1179x2556.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/s-1284x2778.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/s-1170x2532.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/s-1125x2436.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/s-1242x2688.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/s-828x1792.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/s-750x1334.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/s-1206x2622.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/s-1320x2868.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/s-1668x2388.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/s-2048x2732.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/s-1640x2360.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/s-1620x2160.png" />
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/s-1488x2266.png" />
+<script>(function(){try{if(window.__PP_NATIVE||!('serviceWorker' in navigator)||!self.isSecureContext||top!==self)return;
+var was=!!navigator.serviceWorker.controller;if(was)sessionStorage.removeItem('pp.coi');
+navigator.serviceWorker.register('./sw.js').then(function(reg){if(was)return;
+ var go=function(){if(sessionStorage.getItem('pp.coi')||(document.body&&document.body.classList.contains('playing')))return;sessionStorage.setItem('pp.coi','1');location.reload()};
+ var w=reg.installing||reg.waiting||reg.active;if(w&&w.state==='activated')go();else if(w)w.addEventListener('statechange',function(){if(w.state==='activated')go()})
+}).catch(function(e){console.warn('SW',e)})}catch(e){}})()</script>
+<style>
+:root{color-scheme:dark;--bg:#0B0D11;--panel:#141820;--border:rgba(255,255,255,.1);--accent:#2563EB;--text:#F3F4F6;--muted:#9CA3AF;--op:.85;--idle:.15;--sc:1;--lift:0px;--u:min(calc(46px*var(--sc)),11.5vw)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;min-height:100%;min-height:100dvh;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}
+.wrap{max-width:1120px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.02em}.sm{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap;touch-action:manipulation;transition:background .15s,transform .1s}
+.btn:active,.tabs button:active{transform:scale(.97)}
+.tabs button.on,.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+section{display:none}section.on{display:block;animation:fi .22s ease}@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--panel);margin-bottom:14px;font-size:14px;line-height:1.55}
+.mut{color:var(--muted)}h3{margin:18px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--border);font-size:14px}.row:last-child{border:0}
+.st{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--border)}.st:last-child{border:0}.st .tx{flex:1;min-width:0}.st b{display:block;font-size:14px}.st small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:3px}.st select{max-width:44%;flex:none}.rg{display:flex;align-items:center;gap:8px;flex:none;width:46%}.rg input{flex:1;width:auto;min-width:0}.rg output{min-width:50px;text-align:right;font-size:12px;color:var(--muted)}
+select,input[type=text],input[type=password]{background:#0E1219;color:var(--text);border:1px solid var(--border);border-radius:10px;min-height:40px;padding:0 8px;font-size:16px;max-width:55%}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--accent)}input[type=range]{width:50%;accent-color:var(--accent)}
+textarea,input{-webkit-user-select:text;user-select:text}
+.g{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--border)}.g>div{flex:1;min-width:0}.g b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+progress{width:100%;height:10px}
+/* ---- Màn hình game & tay cầm ---- */
+.screen-box{display:none;position:relative;background:#05070B;overflow:hidden}
+#game{width:100%;height:100%}#game canvas{object-fit:var(--fit,contain)}
+.ejs_virtualGamepad_parent{display:none!important}
+.deck{display:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body.playing{position:fixed;inset:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.playing header,body.playing .tabs,body.playing main,body.playing #env{display:none}
+/* DỌC: màn hình trên cùng, thanh công cụ, L/R, rồi cụm analog+D-pad (trái) và nút hành động (phải) */
+body.playing .wrap{display:flex;flex-direction:column;height:100dvh;max-width:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) max(8px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+body.playing .screen-box{display:block;flex:none;width:min(100%,calc(56dvh*16/9));aspect-ratio:16/9;margin:0 auto;border-radius:0 0 16px 16px}
+body.playing .deck{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px 14px 6px;gap:8px}
+.tb{display:flex;flex-wrap:nowrap;gap:4px;justify-content:center}.tb .gb{flex:1;min-width:0;min-height:38px;padding:0 2px;font-size:13px}.tb .gb[data-btn]{flex:1.7;font-size:10px}
+.dr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}.dr.top{align-items:center;margin-top:auto}.dr.main{flex:1;padding-bottom:var(--lift)}
+.lc{display:flex;flex-direction:column;align-items:flex-start}
+body.swap .dr.main{flex-direction:row-reverse}body.swap .lc{align-items:flex-end}
+.sh{width:calc(var(--u)*2.1)}
+.pg{display:grid;grid-template-columns:repeat(3,var(--u));grid-template-rows:repeat(3,var(--u));gap:4px}
+.gb{min-width:var(--u);min-height:var(--u);border-radius:14px;border:1px solid rgba(255,255,255,.16);background:#0E1219;color:#E5E7EB;font-weight:700;font-size:14px;font-family:inherit;display:flex;align-items:center;justify-content:center;touch-action:none;opacity:var(--op);transition:opacity .35s ease,background .08s}
+.gb.active{background:rgba(37,99,235,.55);border-color:#60A5FA}
+#stick{width:calc(var(--u)*2.5);height:calc(var(--u)*2.5);border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(14,18,25,.7);display:flex;align-items:center;justify-content:center;touch-action:none;opacity:var(--op);margin-bottom:10px;transition:opacity .35s ease}
+#stick i{width:42%;height:42%;border-radius:50%;background:rgba(96,165,250,.6);will-change:transform}
+body.sys-gb #stick,body.sys-gba #stick,body.sys-gb .dr.top{display:none}
+body.sys-gb [data-btn="9"],body.sys-gba [data-btn="9"],body.sys-gb [data-btn="0"],body.sys-gba [data-btn="0"]{visibility:hidden}
+body.playing.sys-gb .screen-box{aspect-ratio:10/9;width:min(100%,calc(46dvh*10/9))}body.playing.sys-gba .screen-box{aspect-ratio:3/2;width:min(100%,calc(46dvh*3/2))}
+body.pad .dr{display:none}
+#exit{display:none;position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:60;min-height:36px;padding:0 12px;opacity:.6;transition:opacity .35s}
+body.playing #exit{display:inline-flex}.tb [data-act=exit]{display:none}#fps{display:none;position:fixed;bottom:3px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);pointer-events:none;z-index:60}body.playing #fps:not(:empty){display:block}
+/* NGANG (điện thoại/iPad): game toàn màn hình, nút nổi lên trên và MỜ DẦN khi không chạm (như PPSSPP) */
+@media (orientation:landscape) and (pointer:coarse){
+ :root{--u:min(calc(42px*var(--sc)),9.5vh)}
+ body.playing .wrap{padding:0}
+ body.playing .screen-box,body.playing.sys-gb .screen-box,body.playing.sys-gba .screen-box{position:fixed;inset:0;width:auto;margin:0;border-radius:0;aspect-ratio:auto;z-index:1}
+ body.playing .deck{position:fixed;inset:0;z-index:50;padding:max(10px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));pointer-events:none;justify-content:space-between;gap:0}
+ .deck .dr{pointer-events:none}.deck .dr.top{margin-top:0}.deck .dr.main{flex:0 0 auto}.deck .gb,.deck #stick{pointer-events:auto}
+ .tb{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);flex-wrap:nowrap;gap:4px;pointer-events:none}.tb .gb{pointer-events:auto;min-height:34px;min-width:34px;font-size:13px}
+ .gb{background:rgba(14,18,25,.55)}
+ #exit{display:none!important}.tb [data-act=exit]{display:flex}
+ body.idle .deck .gb,body.idle #stick{opacity:var(--idle)}
+}
+#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#1F2937;border:1px solid var(--border);padding:10px 14px;border-radius:12px;font-size:13px;z-index:120;display:none;max-width:90%}
+#chat{max-height:50vh;overflow:auto;margin-bottom:10px}.m{padding:8px 10px;border-radius:12px;margin:6px 0;white-space:pre-wrap;font-size:14px;line-height:1.5}.m.u{background:rgba(37,99,235,.25);margin-left:20%}.m.a{background:#0E1219;margin-right:8%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chips button{min-height:34px;padding:0 10px;font-size:12px}
+.hidden{display:none!important}.top2{display:flex;gap:6px}.top2 .btn{min-height:36px;padding:0 10px}
+pre{white-space:pre-wrap;word-break:break-all;font-size:11px;max-height:240px;overflow:auto;background:#0E1219;padding:8px;border-radius:8px;margin:8px 0}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}.mod .card{max-width:440px;margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="exit" class="btn" type="button">✕ Thoát</button><div id="fps"></div>
+<div class="wrap">
+<header><div class="brand">PSP Pocket</div><div class="top2"><button id="share" class="btn" type="button">⤴ Chia sẻ</button><button id="a2hs" class="btn" type="button">＋ Màn hình chính</button></div></header><div id="env" class="sm" style="margin-top:8px">…</div>
+<nav class="tabs"><button data-t="games" class="on">🎮 Trò chơi</button><button data-t="set">⚙️ Cài đặt</button><button data-t="tools">🧰 Công cụ</button><button data-t="ai">🤖 Trợ lý AI</button></nav>
+<main>
+<section id="t-games" class="on">
+ <div id="ready" class="card hidden"></div>
+ <div id="inst" class="card hidden"><b>Chạy như một app thật</b><p class="mut" style="margin:6px 0 10px">Thêm PSP Pocket vào Màn hình chính để chạy toàn màn hình, không thanh Safari, mở được cả khi offline. Lưu ý: app và Safari có kho lưu trữ riêng — hãy thêm vào Màn hình chính <b>trước</b> khi nạp game.</p><div style="display:flex;gap:8px"><button id="inst-go" class="btn btn-primary" type="button">Hướng dẫn</button><button id="inst-x" class="btn" type="button">Để sau</button></div></div>
+ <div class="card">
+  <label class="btn btn-primary" style="width:100%"><span>Chọn file game (PSP · Game Boy · GBA · .zip .gz)</span><input id="rom" type="file" hidden /></label>
+  <label class="row" style="margin-top:8px"><span>Lưu vào thư viện (khỏi chọn lại lần sau)</span><input id="keep" type="checkbox" checked /></label>
+  <div id="tip" class="sm"></div>
+ </div>
+ <h3>Thư viện</h3><div class="card" id="lib"></div>
+</section>
+<section id="t-set"><div class="card" id="cfg"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="reset" class="btn" type="button">Đặt lại mặc định</button><button id="cfg-exp" class="btn" type="button">Xuất cài đặt</button><label class="btn">Nhập cài đặt<input id="cfg-imp" type="file" hidden></label></div></section>
+<section id="t-tools">
+ <div class="card"><b>Nén ISO → CSO (giảm RAM, khuyên dùng cho file &gt; 500 MB)</b>
+  <p class="mut">CSO nhỏ hơn ISO khoảng 20–50%, nên iPhone ít bị tràn RAM hơn. Xử lý từng khối 1 MB ngay trên máy, không tải lên đâu cả. Có thể mất vài phút với file lớn — giữ màn hình sáng.</p>
+  <label class="btn" style="width:100%"><span>Chọn file .iso để nén</span><input id="cso-in" type="file" hidden /></label>
+  <progress id="cp" value="0" max="1" class="hidden" style="margin-top:10px"></progress><div id="cres" class="sm" style="margin-top:8px"></div></div>
+ <div class="card"><b>Ứng dụng</b><div id="appinfo" class="mut" style="margin:6px 0 10px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="chk-upd" class="btn" type="button">Kiểm tra cập nhật</button><button id="clr-app" class="btn" type="button">Làm mới app</button><button id="clr-core" class="btn" type="button">Xoá cache lõi</button></div></div>
+ <div class="card"><b>Tải bản giả lập về</b><p class="mut">Tải trang này để lưu trữ/tự host. Lưu ý: mở file HTML riêng lẻ từ app Tệp sẽ KHÔNG chạy được (thiếu HTTPS nên không có đa luồng) — hãy đưa lên host HTTPS.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="dl-html" class="btn" type="button">⬇ Tải file HTML</button><button id="dl-zip" class="btn" type="button">⬇ Tải toàn bộ (.zip)</button></div></div>
+ <div class="card"><b>Chẩn đoán &amp; nhật ký lỗi</b><p class="mut">Kiểm tra môi trường iOS/trình duyệt và xem log console ngay trong app.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="diag-run" class="btn btn-primary" type="button">Chạy chẩn đoán</button><button id="diag-copy" class="btn" type="button">Sao chép</button><button id="diag-ai" class="btn" type="button">Hỏi AI</button></div><pre id="diag">Chưa chạy.</pre></div>
+ <div class="card"><b>Bộ nhớ trình duyệt</b><div id="stor" class="mut"></div><button id="persist" class="btn" type="button" style="margin-top:8px">Yêu cầu lưu trữ bền vững</button></div>
+</section>
+<section id="t-ai">
+ <div class="card"><div id="chat"></div>
+  <div class="chips"><button class="btn">Cách dùng trên iPhone</button><button class="btn">Game bị giật phải làm sao?</button><button class="btn">File 1GB bị treo / tự tải lại</button><button class="btn">Không có tiếng</button><button class="btn">Lưu game như thế nào?</button></div>
+  <div style="display:flex;gap:8px"><input id="q" type="text" placeholder="Hỏi bất cứ điều gì…" style="flex:1;max-width:none" /><button id="send" class="btn btn-primary" type="button">Gửi</button></div></div>
+ <div class="card" id="aicfg"><b>Kết nối AI (tuỳ chọn)</b><p class="mut">Không có khoá API, trợ lý trả lời bằng kho hướng dẫn có sẵn (offline). Nhập khoá để hỏi tự do — khoá chỉ lưu trong trình duyệt của bạn và gửi thẳng tới nhà cung cấp.</p>
+  <label class="row"><span>Nhà cung cấp</span><select id="prov"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI-tương thích</option></select></label>
+  <label class="row"><span>Khoá API</span><input id="key" type="password" autocomplete="off" /></label>
+  <label class="row"><span>Model</span><input id="model" type="text" /></label>
+  <label class="row"><span>Base URL (OpenAI)</span><input id="base" type="text" /></label></div>
+</section>
+</main>
+<div class="screen-box"><div id="game"></div></div>
+<div id="touch-deck" class="deck">
+ <div class="tb" id="tb"><button class="gb" style="font-size:11px" data-btn="2">SELECT</button><button class="gb" style="font-size:11px" data-btn="3">START</button><button class="gb" data-act="ff">⏩</button><button class="gb" data-act="pause">⏸</button><button class="gb" data-act="save">💾</button><button class="gb" data-act="load">📂</button><button class="gb" data-act="shot">📸</button><button class="gb" data-act="menu">☰</button><button class="gb" data-act="exit">✕</button></div>
+ <div class="dr top"><button class="gb sh" data-btn="10">L1</button><button class="gb sh" data-btn="11">R1</button></div>
+ <div class="dr main">
+  <div class="lc"><div id="stick"><i></i></div><div class="pg"><div></div><button class="gb" data-btn="4">▲</button><div></div><button class="gb" data-btn="6">◀</button><div></div><button class="gb" data-btn="7">▶</button><div></div><button class="gb" data-btn="5">▼</button><div></div></div></div>
+  <div class="pg"><div></div><button class="gb" style="color:#34D399" data-btn="9">△</button><div></div><button class="gb" style="color:#F472B6" data-btn="1">□</button><div></div><button class="gb" style="color:#F87171" data-btn="8">○</button><div></div><button class="gb" style="color:#60A5FA" data-btn="0">✕</button><div></div></div>
+ </div>
+</div>
+</div>
+<div id="modal" class="mod hidden"><div class="card"><b>Thêm vào Màn hình chính</b><ol style="padding-left:20px"><li>Mở trang này bằng <b>Safari</b> (iOS 16.4+ dùng được cả Chrome/Firefox).</li><li>Chạm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới/trên.</li><li>Kéo xuống chọn <b>Thêm vào MH chính</b> → <b>Thêm</b>.</li><li>Mở PSP Pocket từ biểu tượng mới: toàn màn hình, lưu trữ bền hơn.</li></ol><button class="btn btn-primary" type="button" onclick="this.closest('.mod').classList.add('hidden')" style="width:100%">Đã hiểu</button></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),ls=localStorage,UA=navigator.userAgent;
+const isIOS=/iPhone|iPad|iPod/.test(UA)||(/Mac/.test(UA)&&navigator.maxTouchPoints>1),mob=isIOS||/Android/i.test(UA);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)};
+const LOG=[];const lg=(l,a)=>{LOG.push('['+new Date().toTimeString().slice(0,8)+'] '+l+' '+a.map(x=>{if(x instanceof Error)return x.stack||x.message;if(x&&typeof x==='object'){try{return JSON.stringify(x)}catch(_){}}return String(x)}).join(' '));if(LOG.length>300)LOG.shift()};
+['error','warn'].forEach(k=>{const o=console[k];console[k]=(...a)=>{lg(k,a);o.apply(console,a)}});
+addEventListener('error',e=>{const t=e.target;if(t&&t!==window&&(t.src||t.href))lg('load-fail',[t.src||t.href]);else lg('error',[e.message,(e.filename||'').split('/').pop()+':'+e.lineno])},true);
+addEventListener('unhandledrejection',e=>lg('promise',[e.reason]));
+const unlockAudio=()=>{try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=unlockAudio.c||(unlockAudio.c=new AC());if(c.state!=='running')c.resume();const b=c.createBufferSource();b.buffer=c.createBuffer(1,1,22050);b.connect(c.destination);b.start(0)}catch(_){}};
+['touchend','pointerup','click'].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true}));
+addEventListener('gesturestart',e=>e.preventDefault());
+
+/* ---------- Cấu hình ---------- */
+const P={saver:{res:'480x272',afs:true,fs:'1',skipfx:true,filter:'Auto',inflight:'Up to 1',fastmem:true},balanced:{res:'960x544',afs:true,fs:'disabled',skipfx:false,filter:'Auto',inflight:'Up to 2',fastmem:true},quality:{res:'1440x816',afs:false,fs:'disabled',skipfx:false,filter:'Auto',inflight:'Up to 2',fastmem:true},lowram:{res:'480x272',afs:true,fs:'2',skipfx:true,filter:'Nearest',inflight:'No buffer',fastmem:false}};
+const D={preset:'saver',...P.saver,filter:'Auto',fit:'contain',vol:.8,ffr:2,slot:1,turbo:'none',idleOp:.15,idleSec:4,dz:.12,lift:0,swap:false,hidePad:true,autoPause:true,saveHide:false,autoCso:'ask',confirmExit:true,autosave:0,fastmem:true,lazytex:true,localData:false,io:'Fast',inflight:'Up to 2',analog:true,op:.85,sc:1,wake:true,fps:false,prov:'anthropic',key:'',model:'claude-haiku-5-5',base:'https://api.openai.com/v1'};
+let cfg={...D};
+try{const s=ls.getItem('pp.cfg');if(s)Object.assign(cfg,JSON.parse(s));else if(!mob)Object.assign(cfg,{preset:'quality'},P.quality)}catch(_){}
+const save=()=>{try{ls.setItem('pp.cfg',JSON.stringify(cfg))}catch(_){}};
+const F=[['g','Chung'],
+['wake','Giữ màn hình sáng','c','','Không cho iPhone tự khoá/tắt màn hình khi đang chơi. Tốn pin hơn một chút.'],
+['autoPause','Tạm dừng khi rời app','c','','Tự dừng game khi bạn chuyển app hoặc khoá máy rồi chạy tiếp khi quay lại. Tiết kiệm pin và tránh lỗi âm thanh.'],
+['saveHide','Lưu khi rời app (thử nghiệm)','c','','Tự lưu trạng thái vào ô 9 mỗi khi bạn chuyển app hoặc khoá máy. Lúc lưu tốn thêm RAM tạm thời nên mặc định tắt; chỉ bật nếu máy đủ RAM.'],
+['autoCso','Nén CSO khi thêm ISO lớn','s',[['ask','Hỏi'],['always','Luôn nén'],['never','Không']],'Trên iPhone, ISO PSP lớn hơn 120 MB rất dễ làm hết RAM. Nén sang CSO ngay khi thêm giúp giảm RAM (mất vài phút, chỉ một lần).'],
+['confirmExit','Hỏi trước khi thoát','c','','Hiện hộp xác nhận khi bấm Thoát, tránh mất tiến trình vì chạm nhầm.'],
+['autosave','Tự động lưu (thử nghiệm)','s',[[0,'Tắt'],[2,'2 phút'],[5,'5 phút'],[10,'10 phút']],'Định kỳ lưu trạng thái vào ô 9. Nếu Safari thu hồi trang vì thiếu RAM, bạn bấm “Chơi tiếp” để nạp lại. Có thể khựng nhẹ lúc lưu; áp dụng khi mở game mới.'],
+['fps','Hiện FPS','c','','Hiện số khung hình/giây của trang ở cuối màn hình để bạn đánh giá độ mượt.'],
+['g','Đồ họa PSP (áp dụng khi mở game mới)'],
+['preset','Cấu hình nhanh','s',[['lowram','Ít RAM (máy cũ)'],['saver','Tiết kiệm (1x)'],['balanced','Cân bằng (2x)'],['quality','Chất lượng (3x)']],'Bộ thiết lập sẵn. “Ít RAM” dành cho iPhone đời cũ hoặc game hay bị văng: 1x, bỏ khung, không đệm khung, tắt bộ nhớ nhanh. Chọn lại sẽ ghi đè các mục bên dưới.'],
+['res','Độ phân giải nội bộ','s',[['480x272','480×272 (1x)'],['960x544','960×544 (2x)'],['1440x816','1440×816 (3x)']],'Độ nét hình 3D. Cao hơn thì đẹp hơn nhưng nặng hơn rất nhiều; 1x là chuẩn PSP và phù hợp nhất cho iPhone.'],
+['fs','Bỏ khung hình','s',[['disabled','Tắt'],['1','1'],['2','2'],['3','3']],'Bỏ qua bớt khung hình để giữ tốc độ game khi máy yếu. Số lớn hơn thì nhanh hơn nhưng hình bị giật hơn.'],
+['afs','Tự động bỏ khung','c','','Chỉ bỏ khung khi máy không theo kịp. Nên bật cho iPhone.'],
+['skipfx','Bỏ hiệu ứng bộ đệm khung','c','','Tắt vài hiệu ứng hậu kỳ (bóng mờ, phát sáng) để nhanh hơn. Một số game có thể lỗi hình, hãy tắt nếu thấy khối đen.'],
+['filter','Lọc texture','s',[['Auto','Auto'],['Nearest','Nearest (nhanh)'],['Linear','Linear (mịn)']],'Cách làm mịn hình ảnh. Nearest nhanh nhất và sắc cạnh, Linear mịn hơn, Auto để lõi tự chọn.'],
+['fit','Tỉ lệ hình','s',[['contain','Giữ nguyên tỉ lệ'],['fill','Kéo đầy màn hình']],'Giữ nguyên tỉ lệ 16:9 của PSP (có viền đen) hoặc kéo giãn cho đầy khung (hình có thể méo).'],
+['g','Điều khiển'],
+['analog','Hiện cần analog','c','','Hiện cần analog ảo của PSP. Tắt nếu game không dùng để bớt rối màn hình.'],
+['sc','Kích thước nút','r',[.7,1.5,.05],'Phóng to/thu nhỏ toàn bộ nút ảo cho vừa ngón tay.'],
+['op','Độ mờ nút khi đang dùng','r',[.3,1,.05],'Độ đậm của nút ảo. Thấp hơn thì nhìn xuyên được game rõ hơn.'],
+['idleOp','Độ mờ khi không chạm','r',[0,.6,.05],'Chỉ khi xoay ngang: nút mờ xuống mức này nếu bạn lâu không chạm, giống PPSSPP. Chạm màn hình để hiện lại.'],
+['idleSec','Mờ sau','r',[1,15,1],'Sau bao nhiêu giây không chạm thì nút bắt đầu mờ (khi xoay ngang).'],
+['dz','Vùng chết analog','r',[0,.4,.02],'Bỏ qua các rung nhẹ gần tâm cần analog để nhân vật không tự trôi. Tăng lên nếu thấy tự di chuyển.'],
+['lift','Nâng cụm nút lên','r',[0,80,2],'Đẩy nút ảo lên cao hơn, hữu ích nếu ngón cái bị vướng mép dưới hoặc thanh Home.'],
+['swap','Đảo bên (thuận tay trái)','c','','Đổi chỗ cụm D-pad/analog sang phải và cụm nút ○✕□△ sang trái.'],
+['hidePad','Ẩn nút ảo khi có tay cầm thật','c','','Khi ghép tay cầm Bluetooth/USB, tự ẩn nút ảo để màn hình thoáng hơn (thanh công cụ vẫn còn).'],
+['g','Âm thanh'],
+['vol','Âm lượng','r',[0,1,.05],'Âm lượng game, áp dụng khi mở game mới (có thể chỉnh nhanh trong ☰ Menu).'],
+['g','Hệ thống PSP nâng cao (áp dụng khi mở game mới)'],
+['fastmem','Bộ nhớ nhanh','c','','Truy cập bộ nhớ ảo nhanh hơn. Tắt nếu game bị treo hoặc lỗi lạ.'],
+['lazytex','Cache texture lười','c','','Chỉ nạp lại texture khi cần, giảm tải CPU. Có thể lỗi hình ở vài game.'],
+['localData','Dùng lõi cục bộ (thư mục data/)','c','','Nâng cao: bật nếu bạn tự đặt thư mục data/ của EmulatorJS cạnh index.html để không phụ thuộc CDN. Mặc định tải lõi từ CDN rồi cache lại.'],
+['io','Tốc độ đọc đĩa','s',[['Fast','Nhanh'],['Host','Theo máy chủ'],['Simulate UMD delays','Mô phỏng độ trễ UMD']],'Nhanh: nạp màn nhanh nhất. Mô phỏng UMD: giống máy thật, chỉ cần khi game lỗi vì nạp quá nhanh.'],
+['inflight','Khung hình đệm','s',[['No buffer','Không đệm'],['Up to 1','Tối đa 1'],['Up to 2','Tối đa 2']],'Cho GPU xử lý trước vài khung để mượt hơn nhưng trễ điều khiển một chút.']];
+const FM={op:v=>Math.round(v*100)+'%',idleOp:v=>Math.round(v*100)+'%',vol:v=>Math.round(v*100)+'%',dz:v=>Math.round(v*100)+'%',sc:v=>'×'+(+v).toFixed(2),idleSec:v=>v+' giây',lift:v=>v+' px'};const fmt=(k,v)=>(FM[k]||(x=>x))(v);
+function render(){$('#cfg').innerHTML=F.map(([k,l,t,o,d])=>{if(k==='g')return`<h3>${l}</h3>`;
+ const c=t==='s'?`<select data-k="${k}">${o.map(([v,n])=>`<option value="${v}"${String(cfg[k])===String(v)?' selected':''}>${n}</option>`).join('')}</select>`
+ :t==='c'?`<input type="checkbox" data-k="${k}"${cfg[k]?' checked':''}>`
+ :`<span class="rg"><input type="range" data-k="${k}" min="${o[0]}" max="${o[1]}" step="${o[2]}" value="${cfg[k]}"><output data-o="${k}">${fmt(k,cfg[k])}</output></span>`;
+ return`<label class="st"><span class="tx"><b>${l}</b><small>${d||''}</small></span>${c}</label>`}).join('');applyUI()}
+function applyUI(){const r=document.documentElement.style;r.setProperty('--op',cfg.op);r.setProperty('--idle',cfg.idleOp);r.setProperty('--sc',cfg.sc);r.setProperty('--fit',cfg.fit);r.setProperty('--lift',cfg.lift+'px');$('#stick').classList.toggle('hidden',!cfg.analog);document.body.classList.toggle('swap',!!cfg.swap)}
+$('#cfg').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;cfg[k]=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;
+ if(k==='fs')cfg.fs=String(cfg.fs);if(k==='preset'){Object.assign(cfg,P[cfg.preset]);render()}else{const o=document.querySelector('[data-o="'+k+'"]');if(o)o.textContent=fmt(k,cfg[k])}save();applyUI()});
+$('#reset').onclick=()=>{const k=cfg.key,p=cfg.prov,m=cfg.model,b=cfg.base;cfg={...D,key:k,prov:p,model:m,base:b};save();render();toast('Đã đặt lại')};
+$('#cfg-exp').onclick=()=>{const c={...cfg};delete c.key;saveFile(new Blob([JSON.stringify(c,null,1)],{type:'application/json'}),'psp-pocket-settings.json')};
+$('#cfg-imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());delete j.key;Object.assign(cfg,j);save();render();toast('Đã nhập cài đặt')}catch(_){toast('File cài đặt không hợp lệ')}};
+const opts=()=>({ppsspp_internal_resolution:cfg.res,ppsspp_auto_frameskip:cfg.afs?'enabled':'disabled',ppsspp_frameskip:String(cfg.fs),ppsspp_fast_memory:cfg.fastmem?'enabled':'disabled',ppsspp_lazy_texture_caching:cfg.lazytex?'enabled':'disabled',ppsspp_texture_filtering:cfg.filter,ppsspp_skip_buffer_effects:cfg.skipfx?'enabled':'disabled',ppsspp_inflight_frames:cfg.inflight,ppsspp_io_timing_method:cfg.io});
+
+/* ---------- Tabs & môi trường ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#t-'+b.dataset.t).classList.add('on');if(b.dataset.t==='tools')storage()});
+const hasSAB=typeof SharedArrayBuffer==='function';
+const coreOf=n=>/\.(gb|gbc|sgb)$/i.test(n)?'gb':/\.gba$/i.test(n)?'gba':'psp';
+const sysName=n=>/\.gbc$/i.test(n)?'GBC':coreOf(n).toUpperCase();
+$('#env').textContent=(hasSAB?'Đa luồng ✓':'Chưa có đa luồng ⚠')+(isIOS&&!navigator.standalone?' · Thêm vào Màn hình chính để chạy toàn màn hình':'');
+
+/* ---------- Thư viện (IndexedDB: meta tách khỏi blob để liệt kê nhanh) ---------- */
+const db=()=>db.p||(db.p=new Promise((ok,no)=>{const r=indexedDB.open('pp',1);r.onupgradeneeded=()=>{r.result.createObjectStore('g',{keyPath:'id',autoIncrement:true});r.result.createObjectStore('b')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+const rq=(st,m,f)=>db().then(d=>new Promise((ok,no)=>{const t=d.transaction(st,m),r=f(t.objectStore(st));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)}));
+async function addG(f,name){const id=await rq('g','readwrite',s=>s.add({name,size:f.size,t:Date.now()}));
+ try{await rq('b','readwrite',s=>s.put(f,id))}catch(e){await rq('g','readwrite',s=>s.delete(id));throw e}return id}
+const heavy=g=>isIOS&&g.size>150*1048576&&/\.iso$/i.test(g.name);
+async function lib(){let a=[];try{a=await rq('g','readonly',s=>s.getAll())}catch(_){}
+ a.sort((x,y)=>y.t-x.t);$('#lib').innerHTML=a.length?a.map(g=>`<div class="g"><div><b>${esc(g.name)}</b><span class="sm">${sysName(g.name)} · ${(g.size/1048576).toFixed(0)} MB${heavy(g)?' · nặng, nên nén CSO':''}</span></div><button class="btn btn-primary" data-p="${g.id}">▶</button>${/\.(iso)$/i.test(g.name)?`<button class="btn" data-c="${g.id}" title="Nén CSO">⇩</button>`:''}<button class="btn" data-d="${g.id}">🗑</button></div>`).join(''):'<span class="mut">Chưa có game nào. Chọn file ở trên để thêm.</span>'}
+$('#lib').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)play(+b.dataset.p);if(b.dataset.c)compressLib(+b.dataset.c);
+ if(b.dataset.d&&confirm('Xoá game này khỏi thư viện?')){await rq('g','readwrite',s=>s.delete(+b.dataset.d));await rq('b','readwrite',s=>s.delete(+b.dataset.d));lib();storage()}};
+async function storage(){try{const e=await navigator.storage.estimate();$('#stor').textContent=`Đã dùng ${(e.usage/1048576).toFixed(0)} MB / ${(e.quota/1048576).toFixed(0)} MB`}catch(_){$('#stor').textContent='Trình duyệt không báo dung lượng.'}}
+$('#persist').onclick=async()=>toast(navigator.storage&&navigator.storage.persist&&await navigator.storage.persist()?'Đã bật lưu trữ bền vững':'Trình duyệt chưa cấp — hãy thêm trang vào Màn hình chính');
+
+/* ---------- Chạy game ---------- */
+let running=false,wl=null;
+async function lockWake(){try{if(cfg.wake&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(_){}}
+
+function setSys(core){SYS=core;const b=document.body;b.classList.remove('sys-gb','sys-gba');if(core!=='psp')b.classList.add('sys-'+core);
+ const q=s=>document.querySelector('[data-btn="'+s+'"]');q(1).textContent=core==='psp'?'□':'B';q(8).textContent=core==='psp'?'○':'A';q(10).textContent=core==='gba'?'L':'L1';q(11).textContent=core==='gba'?'R':'R1'}
+const fresh=id=>{try{sessionStorage.removeItem('pp.live')}catch(_){}sessionStorage.setItem('pp.auto',id);location.reload()};
+const CDN='https://cdn.emulatorjs.org/stable/data/';
+const itchy0=()=>top!==self||/itch/.test(location.hostname+document.referrer);
+async function dataPath(){if(window.__PP_NATIVE)return'./data/';if(!(cfg.localData||itchy))return CDN;try{const r=await fetch('./data/loader.js',{method:'HEAD'});if(r.ok&&!/html/.test(r.headers.get('content-type')||''))return'./data/'}catch(_){}return CDN}
+const inFrame=top!==self,itchy=itchy0();
+function modal(html){const m=document.createElement('div');m.className='mod';m.innerHTML='<div class="card" style="max-height:88vh;overflow:auto;width:100%;max-width:440px;margin:0">'+html+'<button class="btn" data-x style="width:100%;margin-top:10px">Đóng</button></div>';m.addEventListener('click',e=>{if(e.target===m||e.target.dataset.x!==undefined)m.remove()});document.body.append(m);return m}
+function showSab(){lg('error',['Thiếu SharedArrayBuffer. isolated='+self.crossOriginIsolated+' iframe='+inFrame]);
+ modal('<b>Trang chưa bật đa luồng (SharedArrayBuffer)</b><p class="mut">Lõi PSP bắt buộc cần tính năng này; thiếu nó EmulatorJS chỉ báo "Lỗi sở hữu trang chủ".</p>'+'<ol style="padding-left:20px"><li>Mở qua <b>HTTPS</b>, không mở file:// và không nhúng iframe.</li><li>Tải lại trang 1 lần để Service Worker kích hoạt.</li><li>Nếu vẫn lỗi: xoá dữ liệu website rồi mở lại.</li></ol>'+'<button class="btn" onclick="document.querySelector(\'.mod\').remove();document.querySelector(\'[data-t=tools]\').click();diag()" style="width:100%">Chạy chẩn đoán</button>')}
+function watch(){let n=0;const t=setInterval(()=>{const x=($('#game').innerText||'').replace(/\s+/g,' ');if(/site owner|sở hữu trang chủ|Network Error|Lỗi mạng|Kiểm tra log/i.test(x)){clearInterval(t);console.error('EJS báo lỗi:',x);diag().then(d=>modal('<b>Lỗi khởi động</b><p class="mut">EmulatorJS báo: '+esc(x)+'</p><pre>'+esc(d)+'</pre><button class="btn" onclick="navigator.clipboard.writeText(document.querySelector(\'.mod pre\').textContent)" style="width:100%">Sao chép</button>'))}else if(++n>40)clearInterval(t)},1000)}
+let chs=[],curName='';
+async function start(blob,name,id){const core=coreOf(name);if(core==='psp'&&!hasSAB){showSab();return}running=true;curName=name;document.body.classList.add('playing');setSys(core);unlockAudio();try{sessionStorage.setItem('pp.live',name);sessionStorage.setItem('pp.liveId',id||'');sessionStorage.setItem('pp.ph','nap');sessionStorage.setItem('pp.sz',blob.size);sessionStorage.setItem('pp.t0',Date.now());sessionStorage.setItem('pp.hb',Date.now());sessionStorage.setItem('pp.hid','0')}catch(_){}
+ try{chs=JSON.parse(ls.getItem('pp.ch.'+name)||'[]')}catch(_){chs=[]}
+ const path=await dataPath();lg('info',['start',name,blob.size,'data='+path]);
+ Object.assign(window,{EJS_player:'#game',EJS_core:core,EJS_gameName:name,EJS_volume:cfg.vol,EJS_gameUrl:URL.createObjectURL(blob),EJS_pathtodata:path,EJS_threads:core==='psp',EJS_startOnLoaded:true,EJS_color:'#2563EB',EJS_onGameStart:onStarted,EJS_cheats:chs.map(c=>[c.n,c.code]),EJS_defaultOptions:core==='psp'?opts():{}});
+ const s=document.createElement('script');s.src=path+'loader.js';if(path===CDN)s.crossOrigin='anonymous';s.onerror=()=>{toast('Không tải được lõi giả lập');console.error('loader.js load failed',s.src)};document.body.appendChild(s);lockWake();watch();wakeUI();
+ if(cfg.fps)fpsLoop()}
+async function play(id){if(running){sessionStorage.removeItem('pp.live');sessionStorage.setItem('pp.auto',id);location.reload();return}
+ try{const g=await rq('g','readonly',s=>s.get(id)),b=await rq('b','readonly',s=>s.get(id));if(!b)throw 0;if(coreOf(g.name)==='psp'&&!hasSAB){showSab();return}rq('g','readwrite',s=>s.put({...g,t:Date.now()})).catch(()=>{});start(b,g.name,id)}catch(_){toast('Không đọc được file trong thư viện')}}
+$('#rom').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;unlockAudio();const orig=f;
+ try{f=await unpack(f)}catch(err){console.error('unpack',err);toast(err.message);return}
+ const core=coreOf(f.name);if(core==='psp'&&!hasSAB){showSab();return}
+ if(core==='psp'&&isIOS&&/\.iso$/i.test(f.name)&&f.size>120*1048576&&cfg.autoCso!=='never'&&(cfg.autoCso==='always'||confirm('Game '+(f.size/1048576|0)+' MB dễ hết RAM trên iPhone. Nén sang CSO trước? (mất vài phút một lần, giảm RAM và đỡ văng)'))){
+  try{const{o}=await csoUI(f,f.name);f=new File([o],f.name.replace(/\.iso$/i,'.cso'))}catch(err){console.error('csoUI',err);toast('Không nén được: '+err.message)}}
+ if(f.size>1.5e9&&!confirm('File rất lớn (>1.5 GB), iPhone dễ tràn RAM. Vẫn tiếp tục?'))return;
+ if($('#keep').checked||running){try{toast('Đang lưu vào thư viện…');const id=await addG(f,f.name);lib();return(f.size>60*1048576||f!==orig)?fresh(id):play(id)}catch(_){toast('Hết dung lượng — chạy trực tiếp không lưu');if(running)return}}
+ start(f,f.name)};
+async function unpack(f){const x=(f.name.match(/\.([^.]+)$/)||[])[1]||'';const lx=x.toLowerCase(),pr=$('#cp');
+ if(lx==='zip'){toast('Đang giải nén ZIP…');try{const r=await unzip(f,v=>toast('Giải nén '+(v*100|0)+'%'));toast('Giải nén xong');return new File([r.blob],r.name)}catch(e){console.warn('zip nội bộ lỗi, thử EmulatorJS:',e.message);toast(e.message+' — chuyển cho EmulatorJS xử lý');return f}}
+ if(lx==='gz'){toast('Đang giải nén GZ…');const b=await inflate(f,f.size*3,null,'gzip');return new File([b],f.name.replace(/\.gz$/i,''))}
+ if(lx==='7z'||lx==='rar')toast('7z/RAR: giải nén bằng EmulatorJS trong RAM — file lớn nên dùng ZIP/CSO');
+ return f}
+$('#exit').onclick=()=>{if(!cfg.confirmExit||confirm('Thoát game? Hãy lưu trạng thái trong menu game trước.')){sessionStorage.removeItem('pp.live');sessionStorage.removeItem('pp.liveId');location.reload()}};
+function fpsLoop(){let n=0,t=performance.now();(function f(){n++;const x=performance.now();if(x-t>=1000){$('#fps').textContent=n+' fps';n=0;t=x}requestAnimationFrame(f)})()}
+{const a=sessionStorage.getItem('pp.auto');if(a){sessionStorage.removeItem('pp.auto');rq('g','readonly',s=>s.get(+a)).then(g=>{if(!g)return;const r=$('#ready');r.classList.remove('hidden');r.innerHTML=`<b>${esc(g.name)}</b><p class="mut">Đã giải phóng RAM. Chạm để bắt đầu (cần để bật âm thanh trên iOS).</p>`;const b=document.createElement('button');b.className='btn btn-primary';b.textContent='▶ Chạy game';b.onclick=()=>play(+a);r.appendChild(b)})}}
+
+/* ---------- Tay cầm ---------- */
+let SYS='psp';
+const sim=(i,v)=>{if(SYS!=='psp'&&i===1)i=0;try{window.EJS_emulator&&window.EJS_emulator.gameManager.simulateInput(0,i,v)}catch(_){}};
+document.querySelectorAll('[data-btn]').forEach(el=>{const i=+el.dataset.btn;
+ el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('active');sim(i,1);if(String(cfg.turbo)===String(i)){let t=0;el._t=setInterval(()=>sim(i,(t^=1)?0:1),55)}});
+ const up=e=>{e.preventDefault();clearInterval(el._t);el.classList.remove('active');sim(i,0)};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+{const st=$('#stick'),kn=st.firstElementChild;let on=false,px=0,py=0,sx=0,sy=0,raf=0,pid=null,R=1,L=0,T=0;
+ const send=(x,y)=>{const d=+cfg.dz||0,m=Math.hypot(x,y);if(m<d){x=y=0}else{const k=(m-d)/(1-d)/m;x*=k;y*=k}
+  const nx=Math.round(x*32767),ny=Math.round(y*32767);if(nx===sx&&ny===sy)return;sx=nx;sy=ny;
+  sim(16,nx>0?nx:0);sim(17,nx<0?-nx:0);sim(18,ny>0?ny:0);sim(19,ny<0?-ny:0)};
+ const flush=()=>{raf=0;kn.style.transform=`translate3d(${px*R*.55}px,${py*R*.55}px,0)`;send(px,py)};
+ const mv=e=>{let x=(e.clientX-L)/R-1,y=(e.clientY-T)/R-1;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d}px=x;py=y;if(!raf)raf=requestAnimationFrame(flush)};
+ st.addEventListener('pointerdown',e=>{e.preventDefault();const r=st.getBoundingClientRect();R=r.width/2;L=r.left;T=r.top;on=true;pid=e.pointerId;st.setPointerCapture(pid);mv(e)});
+ st.addEventListener('pointermove',e=>{if(on&&e.pointerId===pid)mv(e)});
+ const end=e=>{if(e.pointerId!==pid)return;on=false;px=py=0;if(!raf)raf=requestAnimationFrame(flush)};st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end)}
+
+/* ---------- Nén ISO → CSO (CSO v1, khối 2048 B, deflate raw) ---------- */
+async function toCSO(file,onp,defl){const BS=2048,n=Math.ceil(file.size/BS),idx=new Uint32Array(n+1),parts=[null];let pos=24+(n+1)*4,i=0;
+ if(file.size>=2**31-1e7)throw new Error('File >2 GB không hỗ trợ CSO v1');
+ for(let off=0;off<file.size;off+=BS*512){const buf=new Uint8Array(await file.slice(off,off+BS*512).arrayBuffer()),out=[];
+  for(let p=0;p<buf.length;p+=BS){let b=buf.subarray(p,p+BS);if(b.length<BS){const t=new Uint8Array(BS);t.set(b);b=t}
+   let c=defl(b);if(c.length>=BS){c=b;idx[i]=(pos|0x80000000)>>>0}else idx[i]=pos;out.push(c);pos+=c.length;i++}
+  parts.push(new Blob(out));onp(Math.min(1,(off+BS*512)/file.size));await new Promise(r=>setTimeout(r))}
+ idx[n]=pos;const h=new ArrayBuffer(24),v=new DataView(h);'CISO'.split('').forEach((c,k)=>v.setUint8(k,c.charCodeAt(0)));
+ v.setUint32(4,24,true);v.setUint32(8,file.size%2**32,true);v.setUint32(12,Math.floor(file.size/2**32),true);v.setUint32(16,BS,true);v.setUint8(20,1);
+ parts[0]=new Blob([h,idx]);return new Blob(parts)}
+$('#cso-in').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const pr=$('#cp'),res=$('#cres');pr.classList.remove('hidden');pr.value=0;res.textContent='Đang nén… (đừng khoá máy)';lockWake();
+ try{await loadPako();
+  const t0=Date.now(),o=await toCSO(f,x=>pr.value=x,b=>pako.deflateRaw(b,{level:6})),name=f.name.replace(/\.iso$/i,'')+'.cso';
+  res.innerHTML=`Xong sau ${((Date.now()-t0)/1000).toFixed(0)} giây: ${(f.size/1048576).toFixed(0)} MB → ${(o.size/1048576).toFixed(0)} MB. `;
+  try{await addG(o,name);lib();res.append('Đã thêm vào thư viện. ')}catch(_){res.append('Không đủ chỗ để lưu vào thư viện. ')}
+  const a=document.createElement('a');a.href=URL.createObjectURL(o);a.download=name;a.textContent='Tải về .cso';a.style.color='#60A5FA';res.append(a)}
+ catch(err){res.textContent='Lỗi: '+err.message}};
+
+/* ---------- Trợ lý AI ---------- */
+const KB=[
+[/game ?boy|gba|gbc|\.gb\b|gameboy/i,'Hỗ trợ Game Boy (.gb), Game Boy Color (.gbc) và Game Boy Advance (.gba): chọn file như bình thường, app tự nhận hệ máy. Các hệ này nhẹ hơn PSP rất nhiều, chạy tốt cả trên iPhone cũ và không cần đa luồng. Nút A/B/Start/Select/L/R hiện theo từng máy; tua nhanh ⏩ và lưu nhanh 💾 vẫn dùng được. Cheat Game Boy dùng mã GameShark hoặc Game Genie.'],
+[/\bram\b|bộ nhớ|nén|\bcso\b/i,'Giảm RAM cho PSP: (1) nhấn ⇩ cạnh game ISO trong Thư viện để nén CSO (hoặc để app tự hỏi khi thêm ISO >120 MB). (2) Cài đặt → Cấu hình “Ít RAM”. (3) Sau khi thêm game, app tự tải lại để giải phóng bộ nhớ rồi bạn bấm “Chạy game”. (4) Đóng mọi app khác, mở từ biểu tượng Màn hình chính. Nếu vẫn văng, game đó có thể quá nặng cho RAM của máy; thử game Game Boy/GBA.'],
+[/văng|crash|tự thoát|thoát đột ngột|tự tải lại/i,'Game bị văng thường do Safari hết RAM và thu hồi trang. Cách giảm: (1) Cài đặt → Cấu hình “Tiết kiệm pin” (1x). (2) Nén ISO sang CSO ở tab Công cụ. (3) Thêm app vào Màn hình chính và mở từ đó, đóng các app khác. (4) Bật Tự động lưu 2–5 phút; nếu văng, bấm “Chơi tiếp” để nạp lại. (5) Đừng xoay màn hình liên tục khi game đang nạp.'],
+[/itch|sở hữu|site owner|chủ trang|kiểm tra log|lỗi sở hữu/i,'Lỗi "Error for site owner / Check console" nghĩa là lõi PSP cần đa luồng (SharedArrayBuffer) nhưng trang chưa bật. Hãy host trên Netlify / Cloudflare Pages / GitHub Pages và mở trực tiếp (không qua iframe), rồi tải lại trang 1 lần sau lần mở đầu.'],
+[/cheat|mã gian|gian lận|tua|nhanh|fast ?forward|slow|chậm|turbo/i,'Thanh dưới màn hình có ⏩ tua nhanh (chỉnh x1.5–x8 trong ☰ Menu), ⏸ tạm dừng, 💾/📂 lưu/nạp nhanh (4 ô), 📸 chụp màn hình. Cheat: ☰ Menu → Cheat, dán mã CWCheat. Cheat và tua nhanh phụ thuộc lõi PPSSPP của EmulatorJS, một số bản chưa hỗ trợ.'],
+[/iphone|ios|ipad|safari|màn hình chính|cách dùng|hướng dẫn|bắt đầu/i,'Cách dùng trên iOS (15.2 trở lên): 1) Mở trang bằng Safari qua HTTPS. 2) Chia sẻ → Thêm vào Màn hình chính, rồi mở từ biểu tượng đó (toàn màn hình, lưu trữ bền hơn). 3) Tab Trò chơi → chọn file .iso/.cso/.pbp từ app Tệp. 4) Tab Cài đặt → chọn "Tiết kiệm pin" cho iPhone. Xoay ngang để nút nổi trên màn hình game.'],
+[/giật|lag|chậm|fps|nóng|mượt|hiệu năng/i,'Game giật: (1) Cài đặt → Cấu hình "Tiết kiệm pin" (1x, tự bỏ khung). (2) Bật "Bỏ hiệu ứng bộ đệm khung". (3) Tăng Bỏ khung hình lên 2–3. (4) Đóng app/tab khác, tắt Chế độ Tiết kiệm pin của iOS (nó hạ xung CPU). (5) Giả lập chạy bằng WebAssembly nên chậm hơn PPSSPP bản app; game 3D nặng có thể không đạt 60 fps trên iPhone dù chỉnh gì.'],
+[/1 ?gb|lớn|nặng|treo|tải lại|crash|reload|ram|bộ nhớ|đen|trắng|tràn/i,'File lớn bị treo/tự tải lại là do Safari giới hạn RAM mỗi trang. Cách giảm: (1) Tab Công cụ → nén ISO sang CSO. (2) Đừng nén ZIP, dùng .iso/.cso trực tiếp. (3) Đóng mọi tab khác và app nền. (4) Thêm vào Màn hình chính rồi mở từ đó. (5) Chọn game từ thư viện sau khi trang tải mới. iPhone nhiều RAM (Pro/15 trở lên) và iPad chạy file ~1 GB ổn hơn; máy RAM thấp có thể không chạy được.'],
+[/tiếng|âm thanh|audio|loa|im lặng|sound/i,'Không có tiếng: gạt công tắc tắt chuông (Silent) về chế độ bật, tăng âm lượng media, và phải chạm vào trang để mở âm thanh (nút ▶ Chạy game đã làm việc này). Nếu vẫn câm, thoát game và vào lại.'],
+[/lưu|save|state|trạng thái|tiếp tục|mất/i,'Lưu game: mở menu của giả lập (biểu tượng trên thanh điều khiển của EmulatorJS) → Save State / Load State, hoặc lưu thẻ nhớ trong game. Dữ liệu nằm trong trình duyệt: xoá dữ liệu Safari sẽ mất. Hãy thêm trang vào Màn hình chính và bấm "Yêu cầu lưu trữ bền vững" ở tab Công cụ.'],
+[/sharedarraybuffer|https|đa luồng|không chạy|không vào|service worker/i,'Cần đa luồng (SharedArrayBuffer): mở qua HTTPS (Netlify/Vercel/Cloudflare Pages/GitHub Pages), tải lại trang 1 lần để Service Worker kích hoạt. Không mở bằng file://. Nếu vẫn lỗi, xoá dữ liệu website rồi mở lại.'],
+[/analog|cần|nút|điều khiển|tay cầm|bluetooth/i,'Điều khiển: Cài đặt → Điều khiển để chỉnh độ mờ/kích thước, bật/tắt cần analog. Có thể ghép tay cầm Bluetooth (PS/Xbox) với iOS; trình duyệt sẽ nhận qua Gamepad API khi bạn bấm một nút.'],
+[/iso|cso|pbp|định dạng|zip|file nào/i,'Hỗ trợ .iso, .cso, .pbp (và .elf). Nên dùng ISO/CSO nguyên bản, không ZIP. CSO nhỏ hơn nên nhẹ RAM hơn.'],
+[/luật|bản quyền|tải game|rom ở đâu/i,'Chỉ dùng bản sao lưu từ đĩa game bạn sở hữu hợp pháp. Trang này không cung cấp game.']];
+const hist=[];
+const say=(t,c)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('#chat').append(d);$('#chat').scrollTop=1e9;return d};
+say('Chào bạn! Mình giúp bạn dùng PSP Pocket: cài trên iPhone, chỉnh cho mượt, xử lý file lớn, lưu game… Cứ hỏi nhé.','a');
+const local=q=>(KB.find(([r])=>r.test(q))||[0,'Mình chưa có mục khớp câu hỏi này. Hãy thử mô tả cụ thể hơn (máy nào, file nặng bao nhiêu, lỗi gì), hoặc nhập khoá API ở dưới để hỏi tự do.'])[1];
+const ctx=()=>({ios:isIOS,standalone:!!navigator.standalone,sab:hasSAB,isolated:self.crossOriginIsolated,preset:cfg.preset,res:cfg.res,frameskip:cfg.fs,running,webgl2:!!document.createElement('canvas').getContext('webgl2'),recentLog:LOG.slice(-8)});
+async function llm(){const sys='Bạn là trợ lý của "PSP Pocket", web giả lập PSP (lõi PPSSPP WebAssembly qua EmulatorJS) cho iOS và máy tính. Trả lời tiếng Việt, ngắn gọn, từng bước. Đừng bịa tính năng không có; không hướng dẫn tải game lậu. Kiến thức nền:\n'+KB.map(k=>'- '+k[1]).join('\n')+'\nTrạng thái hiện tại: '+JSON.stringify(ctx());
+ if(cfg.prov==='anthropic'){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':cfg.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:cfg.model,max_tokens:800,system:sys,messages:hist})}),j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return j.content.map(c=>c.text||'').join('')}
+ const r=await fetch(cfg.base.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+cfg.key},body:JSON.stringify({model:cfg.model,messages:[{role:'system',content:sys},...hist]})}),j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return j.choices[0].message.content}
+async function ask(q){if(!q.trim())return;say(q,'u');$('#q').value='';hist.push({role:'user',content:q});const w=say('…','a');let a;
+ if(cfg.key){try{a=await llm()}catch(e){a=local(q)+'\n\n(AI lỗi: '+e.message+' — đang dùng hướng dẫn offline)'}}else a=local(q);
+ w.textContent=a;hist.push({role:'assistant',content:a});if(hist.length>12)hist.splice(0,2)}
+$('#send').onclick=()=>ask($('#q').value);$('#q').onkeydown=e=>{if(e.key==='Enter')ask($('#q').value)};
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
+[['prov','prov'],['key','key'],['model','model'],['base','base']].forEach(([id,k])=>{const e=$('#'+id);e.value=cfg[k];e.onchange=()=>{cfg[k]=e.value.trim();if(id==='prov'&&cfg.prov==='openai'&&cfg.model.startsWith('claude'))$('#model').value=cfg.model='gpt-4o-mini';save()}});
+
+
+/* ---------- Giải nén ZIP/GZ dạng luồng (tiết kiệm RAM), pako dự phòng ---------- */
+const loadPako=()=>window.pako?0:new Promise((ok,no)=>{const s=document.createElement('script');s.src='./pako.min.js';s.onload=ok;s.onerror=()=>no(new Error('Không tải được pako.min.js'));document.head.appendChild(s)});
+async function inflate(blob,total,onp,fmt='deflate-raw'){const parts=[];let buf=[],sz=0,done=0;
+ const push=c=>{buf.push(c);sz+=c.length;done+=c.length;if(sz>=33554432){parts.push(new Blob(buf));buf=[];sz=0}if(onp)onp(Math.min(1,done/total))};
+ let ok=false;
+ if(typeof DecompressionStream!=='undefined'){try{const r=blob.stream().pipeThrough(new DecompressionStream(fmt)).getReader();for(;;){const x=await r.read();if(x.done)break;push(x.value)}ok=true}catch(e){console.warn('DecompressionStream lỗi, dùng pako',e.message);parts.length=0;buf=[];sz=0;done=0}}
+ if(!ok){await loadPako();const inf=new pako.Inflate({raw:fmt==='deflate-raw'});inf.onData=push;const S=1<<20;
+  for(let o=0;o<blob.size;o+=S){inf.push(new Uint8Array(await blob.slice(o,o+S).arrayBuffer()),o+S>=blob.size)}if(inf.err)throw new Error('Giải nén lỗi: '+inf.msg)}
+ parts.push(new Blob(buf));return new Blob(parts)}
+const rdv=(f,a,b)=>f.slice(a,b).arrayBuffer().then(x=>new DataView(x));
+async function unzip(f,onp){const tl=Math.min(f.size,65557),t=await rdv(f,f.size-tl,f.size);let e=-1;
+ for(let i=tl-22;i>=0;i--)if(t.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('Không phải file ZIP hợp lệ');
+ const n=t.getUint16(e+10,true),cs=t.getUint32(e+12,true),co=t.getUint32(e+16,true);
+ if(co===0xFFFFFFFF||n===0xFFFF)throw new Error('ZIP64 chưa hỗ trợ');
+ const c=await rdv(f,co,co+cs),u8=new Uint8Array(c.buffer);let p=0,best=null;
+ for(let i=0;i<n;i++){if(c.getUint32(p,true)!==0x02014b50)break;
+  const fl=c.getUint16(p+8,true),m=c.getUint16(p+10,true),cz=c.getUint32(p+20,true),uz=c.getUint32(p+24,true),nl=c.getUint16(p+28,true),el=c.getUint16(p+30,true),cl=c.getUint16(p+32,true),lo=c.getUint32(p+42,true),name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
+  if(/\.(iso|cso|pbp|elf|gb|gbc|sgb|gba)$/i.test(name)&&(!best||uz>best.uz))best={name,m,cz,uz,lo,fl}}
+ if(!best)throw new Error('Không thấy file game (.iso .cso .pbp .gb .gbc .gba) trong ZIP');
+ if(best.fl&1)throw new Error('ZIP có mật khẩu — chưa hỗ trợ');
+ if(best.cz===0xFFFFFFFF||best.uz===0xFFFFFFFF)throw new Error('ZIP64 chưa hỗ trợ');
+ const l=await rdv(f,best.lo,best.lo+30),ds=best.lo+30+l.getUint16(26,true)+l.getUint16(28,true),src=f.slice(ds,ds+best.cz),name=best.name.split('/').pop();
+ if(best.m===0)return{blob:src,name};
+ if(best.m!==8)throw new Error('Kiểu nén ZIP '+best.m+' chưa hỗ trợ');
+ return{blob:await inflate(src,best.uz,onp),name}}
+
+/* ---------- ZIP (store) để xuất cả dự án ---------- */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=~0;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return ~c>>>0};
+function zipStore(files){const enc=new TextEncoder(),L=[],C=[];let off=0;
+ for(const{name,data}of files){const n=enc.encode(name),cr=crc32(data),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,cr,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,n.length,true);L.push(h.buffer,n,data);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,cr,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,n.length,true);c.setUint32(42,off,true);C.push(c.buffer,n);off+=30+n.length+data.length}
+ const cs=C.reduce((a,x)=>a+x.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...L,...C,e.buffer],{type:'application/zip'})}
+async function saveFile(blob,name){const f=new File([blob],name,{type:blob.type});
+ try{if(isIOS&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+const SITE=['index.html','sw.js','manifest.webmanifest','icon.svg','pwa-192x192.png','pwa-512x512.png','pwa-maskable-512.png','pako.min.js','apple-touch-icon.png','_headers','vercel.json','README.md','splash/s-1290x2796.png','splash/s-1179x2556.png','splash/s-1284x2778.png','splash/s-1170x2532.png','splash/s-1125x2436.png','splash/s-1242x2688.png','splash/s-828x1792.png','splash/s-750x1334.png','splash/s-1206x2622.png','splash/s-1320x2868.png','splash/s-1668x2388.png','splash/s-2048x2732.png','splash/s-1640x2360.png','splash/s-1620x2160.png','splash/s-1488x2266.png'];
+$('#dl-html').onclick=async()=>{try{const r=await fetch('./index.html',{cache:'no-store'});if(!r.ok)throw new Error(r.status);await saveFile(await r.blob(),'psp-pocket.html')}catch(e){console.error(e);toast('Không tải được: '+e.message)}};
+$('#dl-zip').onclick=async()=>{try{toast('Đang đóng gói…');const fs=[];for(const n of SITE){try{const r=await fetch('./'+n,{cache:'no-store'});if(r.ok)fs.push({name:'psp-pocket-html/'+n,data:new Uint8Array(await r.arrayBuffer())})}catch(_){}}
+ if(!fs.length)throw new Error('không đọc được file');await saveFile(zipStore(fs),'psp-pocket-html.zip')}catch(e){console.error(e);toast('Lỗi đóng gói: '+e.message)}};
+
+/* ---------- Chia sẻ & Thêm vào Màn hình chính ---------- */
+$('#share').onclick=async()=>{const url=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:'PSP Pocket',text:'Giả lập PSP chạy ngay trên trình duyệt',url});else{await navigator.clipboard.writeText(url);toast('Đã sao chép liên kết')}}catch(e){if(e.name!=='AbortError'){try{await navigator.clipboard.writeText(url);toast('Đã sao chép liên kết')}catch(_){toast(url)}}}};
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
+const standalone=!!window.__PP_NATIVE||navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+if(standalone)$('#a2hs').classList.add('hidden');
+$('#a2hs').onclick=async()=>{if(bip){bip.prompt();bip=null}else $('#modal').classList.remove('hidden')};
+addEventListener('appinstalled',()=>$('#a2hs').classList.add('hidden'));
+
+/* ---------- Chẩn đoán ---------- */
+async function diag(){const o=[],y=(k,v)=>o.push(k+': '+v);y('UA',UA);y('Secure context',isSecureContext);y('SharedArrayBuffer',hasSAB);y('crossOriginIsolated',self.crossOriginIsolated);
+ try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();y('ServiceWorker',r?(navigator.serviceWorker.controller?'đang điều khiển':'đã đăng ký, chưa điều khiển → tải lại trang'):'chưa đăng ký')}catch(e){y('ServiceWorker','lỗi '+e.message)}
+ y('WebGL2 (bắt buộc)',!!document.createElement('canvas').getContext('webgl2'));y('IndexedDB',!!window.indexedDB);y('DecompressionStream',typeof DecompressionStream!=='undefined');y('WakeLock',!!navigator.wakeLock);y('Standalone',!!standalone);
+ try{const r=await fetch('https://cdn.emulatorjs.org/stable/data/loader.js',{cache:'no-store'});y('Tải lõi từ CDN',r.ok?'OK':'HTTP '+r.status)}catch(e){y('Tải lõi từ CDN','LỖI '+e.message)}
+ $('#diag').textContent=o.join('\n')+'\n\n--- Nhật ký ---\n'+(LOG.join('\n')||'(trống)');return $('#diag').textContent}
+$('#diag-run').onclick=diag;
+$('#diag-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#diag').textContent);toast('Đã sao chép')}catch(_){toast('Hãy bôi đen và sao chép thủ công')}};
+$('#diag-ai').onclick=async()=>{const t=await diag();document.querySelector('[data-t=ai]').click();ask('Phân tích chẩn đoán và nhật ký sau, cho biết lỗi chính và cách sửa:\n'+t.slice(-2500))};
+{const lv=sessionStorage.getItem('pp.live'),li=sessionStorage.getItem('pp.liveId');if(lv&&!sessionStorage.getItem('pp.auto')){
+ const ph=sessionStorage.getItem('pp.ph'),sz=Math.round((+sessionStorage.getItem('pp.sz')||0)/1048576),t0=+sessionStorage.getItem('pp.t0')||0,hb=+sessionStorage.getItem('pp.hb')||t0,hid=sessionStorage.getItem('pp.hid')==='1';
+ ['pp.live','pp.ph'].forEach(k=>sessionStorage.removeItem(k));
+ const why=ph==='nap'?'lúc đang nạp game vào RAM ('+sz+' MB): không đủ bộ nhớ để nạp file này':(hid?'khi bạn đã rời sang app khác — iOS đóng app nặng ở nền':'sau khoảng '+Math.round((hb-t0)/1000)+' giây chơi: hết RAM khi chạy');
+ console.error('Trang bị tải lại: '+lv+' | pha='+ph+' | '+sz+'MB | '+why);
+ const r=$('#ready');r.classList.remove('hidden');r.innerHTML='<b>Game vừa bị văng: '+esc(lv)+'</b><p class="mut">Văng '+esc(why)+'.</p>';
+ const add=(t,f,pri)=>{const b=document.createElement('button');b.className='btn'+(pri?' btn-primary':'');b.style.margin='4px 6px 0 0';b.textContent=t;b.onclick=f;r.appendChild(b)};
+ if(li)add('↻ Chơi tiếp (nạp tự động lưu)',()=>{sessionStorage.setItem('pp.resume','1');play(+li)},1);
+ if(li&&!/\.(cso|pbp)$/i.test(lv))add('⇩ Nén CSO để giảm RAM',()=>compressLib(+li));
+ if(cfg.preset!=='lowram')add('Dùng cấu hình Ít RAM',()=>{cfg.preset='lowram';Object.assign(cfg,P.lowram);save();render();toast('Đã chuyển sang cấu hình Ít RAM')})}}
+
+
+/* ---------- Tính năng trong game: tua nhanh, lưu nhanh, cheat, ảnh chụp, menu ---------- */
+let ff=false,paused=false,slow=false,autoP=false;
+const gm=()=>window.EJS_emulator&&window.EJS_emulator.gameManager;
+function callGM(n,...a){const g=gm();if(!g||typeof g[n]!=='function'){toast('Bản EmulatorJS này chưa hỗ trợ: '+n);console.warn('missing gameManager.'+n);return false}try{g[n](...a);return true}catch(e){console.error(n,e);toast('Lỗi '+n+': '+e.message);return false}}
+function setFF(on){if(on&&slow)setSlow(false);if(on)callGM('setFastForwardRatio',+cfg.ffr);if(callGM('toggleFastForward',on?1:0)){ff=on;document.querySelector('[data-act=ff]').classList.toggle('active',on);toast(on?'Tua nhanh x'+cfg.ffr:'Tốc độ thường')}}
+function setSlow(on){if(on&&ff)setFF(false);if(on)callGM('setSlowMotionRatio',2);if(callGM('toggleSlowMotion',on?1:0)){slow=on;toast(on?'Chạy chậm 0.5x':'Tốc độ thường')}}
+function setPause(p){if(callGM('toggleMainLoop',p?0:1)){paused=p;document.querySelector('[data-act=pause]').textContent=p?'▶':'⏸'}}
+document.addEventListener('visibilitychange',()=>{if(!running)return;try{sessionStorage.setItem('pp.hid',document.hidden?'1':'0')}catch(_){}if(document.hidden){if(cfg.saveHide&&sessionStorage.getItem('pp.ph')==='choi')tryGM('quickSave',9);if(!paused&&cfg.autoPause){try{gm().toggleMainLoop(0);autoP=true}catch(_){}}}else{lockWake();if(autoP){autoP=false;try{gm().toggleMainLoop(1)}catch(_){}}}});
+function slotOp(m){if(callGM(m,+cfg.slot))toast((m==='quickSave'?'Đã lưu ô ':'Đã nạp ô ')+cfg.slot)}
+function shot(){const e=window.EJS_emulator,nm='psp-'+Date.now()+'.png';try{if(e&&e.screenshot){e.screenshot(b=>{if(b)saveFile(b,nm)},'canvas','png');return}}catch(_){}
+ const c=document.querySelector('#game canvas');if(!c)return toast('Chưa có hình');c.toBlob(b=>b?saveFile(b,nm):toast('Không chụp được'))}
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>({ff:()=>setFF(!ff),pause:()=>setPause(!paused),save:()=>slotOp('quickSave'),load:()=>slotOp('quickLoad'),shot,menu:openMenu,exit:()=>$('#exit').click()})[b.dataset.act]()));
+let idleT;function wakeUI(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),(+cfg.idleSec||4)*1000)}
+['pointerdown','pointermove'].forEach(ev=>addEventListener(ev,()=>running&&wakeUI(),{passive:true}));
+const sel=(k,o)=>`<select data-c="${k}">${o.map(([v,n])=>`<option value="${v}"${String(cfg[k])===String(v)?' selected':''}>${n}</option>`).join('')}</select>`;
+function openMenu(){const m=modal(`<b>Menu game</b>
+<label class="row"><span>Tốc độ tua nhanh</span>${sel('ffr',[1.5,2,3,4,6,8].map(v=>[v,'x'+v]))}</label>
+<label class="row"><span>Chạy chậm 0.5x</span><input type="checkbox" data-c="slow"${slow?' checked':''}></label>
+<label class="row"><span>Ô lưu nhanh</span>${sel('slot',[1,2,3,4].map(v=>[v,'Ô '+v]))}</label>
+<label class="row"><span>Nút Turbo</span>${sel('turbo',[['none','Tắt'],[8,'○'],[0,'✕'],[1,'□'],[9,'△']])}</label>
+<label class="row"><span>Âm lượng</span><input type="range" min="0" max="1" step=".05" value="${cfg.vol}" data-c="vol"></label>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-go="cheat">🎯 Cheat</button><button class="btn" data-go="reset">🔄 Khởi động lại</button><button class="btn" data-go="auto">↻ Nạp tự động lưu</button></div>`);
+ m.addEventListener('input',e=>{const t=e.target,k=t.dataset.c;if(!k)return;const v=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;if(k==='slow')return setSlow(v);cfg[k]=v;save();if(k==='ffr'&&ff)setFF(true);if(k==='vol'){try{window.EJS_emulator.setVolume(v)}catch(_){}}});
+ m.addEventListener('click',e=>{const g=e.target.dataset.go;if(g==='cheat'){m.remove();openCheats()}if(g==='reset'&&callGM('restart'))toast('Đã khởi động lại');if(g==='auto'&&callGM('quickLoad',9))toast('Đã nạp lần tự động lưu')})}
+function parseCheats(t){const out=[];let cur=null,m;const mk=n=>{cur={n,on:false,lines:[]};out.push(cur)};
+ for(const raw of t.split(/\r?\n/)){const l=raw.trim();if(!l)continue;
+  if(m=l.match(/^_C([01])\s*(.*)$/)){mk(m[2]||'Cheat '+(out.length+1));cur.on=m[1]==='1'}
+  else if(m=l.match(/^_L\s+(.+)$/)){if(!cur)mk('Cheat '+(out.length+1));cur.lines.push(m[1].trim())}
+  else if(/^_/.test(l))continue;
+  else if(/^(0x)?[0-9a-f]{8}\s+(0x)?[0-9a-f]{8}$/i.test(l)){if(!cur)mk('Cheat '+(out.length+1));cur.lines.push(l)}
+  else if(/^([0-9a-f]{8}|[0-9a-f]{3}-[0-9a-f]{3}(-[0-9a-f]{3})?)$/i.test(l)){out.push({n:'Cheat '+(out.length+1),on:false,lines:[l]});cur=null}
+  else if(m=l.match(/^([^=|]+)[=|]\s*(.+)$/)){out.push({n:m[1].trim(),on:false,lines:[m[2].trim()]});cur=null}}
+ return out.filter(c=>c.lines.length).map(c=>({n:c.n,on:c.on,code:c.lines.join('+')}))}
+const saveCh=()=>{try{ls.setItem('pp.ch.'+curName,JSON.stringify(chs))}catch(_){}};
+function applyCheats(){const g=gm();if(!g||typeof g.setCheat!=='function')return toast('Bản EmulatorJS này chưa hỗ trợ cheat');try{if(g.resetCheat)g.resetCheat();let n=0;chs.forEach((c,i)=>{if(c.on){g.setCheat(i,1,c.code);n++}});toast(n+' cheat đang bật (thử nghiệm)')}catch(e){console.error(e);toast('Lỗi cheat: '+e.message)}}
+function openCheats(){const m=modal('<b>Cheat (thử nghiệm)</b><p class="mut">PSP: dán mã CWCheat (<code>_C0 Tên</code> + <code>_L 0x… 0x…</code>). Game Boy: GameShark (<code>01FF16D3</code>) hoặc Game Genie (<code>ABC-DEF-GHI</code>). Hoặc dòng <code>Tên = mã</code>. Có hiệu lực hay không tuỳ lõi trong EmulatorJS.</p><textarea id="cht" rows="4" placeholder="_C0 Vô hạn máu&#10;_L 0x20123456 0x000003E7" style="width:100%;font-size:16px;background:#0E1219;color:#fff;border:1px solid var(--border);border-radius:8px"></textarea><div id="chl"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" data-ch="add">＋ Thêm</button><button class="btn btn-primary" data-ch="apply">Áp dụng</button><button class="btn" data-ch="clr">Xoá hết</button></div>');
+ const draw=()=>{m.querySelector('#chl').innerHTML=chs.map((c,i)=>`<label class="row"><span>${esc(c.n)}</span><input type="checkbox" data-i="${i}"${c.on?' checked':''}></label>`).join('')||'<p class="mut">Chưa có cheat.</p>'};draw();
+ m.addEventListener('click',e=>{const a=e.target.dataset.ch;if(a==='add'){const t=m.querySelector('#cht'),n=parseCheats(t.value);if(!n.length)return toast('Không đọc được mã nào');chs.push(...n);t.value='';saveCh();draw()}if(a==='apply')applyCheats();if(a==='clr'){chs=[];saveCh();draw();applyCheats()}});
+ m.addEventListener('change',e=>{const i=e.target.dataset.i;if(i!==undefined){chs[i].on=e.target.checked;saveCh()}})}
+
+
+/* ---------- v4: hồi phục, tay cầm thật, xoay màn hình, chế độ app ---------- */
+const tryGM=(n,...a)=>{try{const g=gm();g[n](...a);return true}catch(_){return false}};
+function onStarted(){lg('info',['game started']);try{sessionStorage.setItem('pp.ph','choi')}catch(_){}setInterval(()=>{try{sessionStorage.setItem('pp.hb',Date.now())}catch(_){}},4000);const u=window.EJS_gameUrl;setTimeout(()=>{try{URL.revokeObjectURL(u)}catch(_){}},4000);
+ if(sessionStorage.getItem('pp.resume')){sessionStorage.removeItem('pp.resume');setTimeout(()=>{if(tryGM('quickLoad',9))toast('Đã nạp lần tự động lưu cuối')},2500)}
+ const m=+cfg.autosave;if(m>0)setInterval(()=>{if(!paused&&!document.hidden)tryGM('quickSave',9)},m*60000);wakeUI()}
+addEventListener('gamepadconnected',()=>{if(cfg.hidePad){document.body.classList.add('pad');toast('Đã nhận tay cầm — ẩn nút ảo')}});
+addEventListener('gamepaddisconnected',()=>document.body.classList.remove('pad'));
+let rzT;const rz=()=>{clearTimeout(rzT);rzT=setTimeout(()=>window.dispatchEvent(new Event('resize')),350)};
+addEventListener('orientationchange',rz);matchMedia('(orientation:landscape)').addEventListener('change',rz);
+document.addEventListener('webglcontextlost',()=>{lg('error',['WebGL context lost']);toast('Mất ngữ cảnh đồ họa (thiếu RAM). Thoát và dùng “Chơi tiếp”.')},true);
+document.addEventListener('contextmenu',e=>{if(running)e.preventDefault()});
+if(isIOS&&!standalone&&!ls.getItem('pp.instX'))$('#inst').classList.remove('hidden');
+$('#inst-go').onclick=()=>$('#modal').classList.remove('hidden');$('#inst-x').onclick=()=>{try{ls.setItem('pp.instX','1')}catch(_){}$('#inst').classList.add('hidden')};
+const VERSION='4.0';
+async function appInfo(){let s='Phiên bản '+VERSION+' · '+(standalone?'đang chạy như app':'đang chạy trong trình duyệt')+' · '+(self.crossOriginIsolated?'đa luồng ✓':'chưa đa luồng')+'<br>';
+ try{const ks=await caches.keys(),o=[];for(const k of ks){o.push(k+': '+(await(await caches.open(k)).keys()).length+' mục')}s+=o.join(' · ')||'Chưa có cache'}catch(_){s+='Không đọc được cache'}$('#appinfo').innerHTML=s}
+$('#chk-upd').onclick=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(!r)return toast('Chưa có Service Worker');await r.update();toast('Đã kiểm tra — bản mới (nếu có) sẽ dùng ở lần mở sau')}catch(e){toast('Lỗi: '+e.message)}};
+$('#clr-app').onclick=async()=>{if(!confirm('Làm mới app và tải lại? Thư viện game, save và cài đặt vẫn được giữ.'))return;try{for(const k of await caches.keys())if(k.startsWith('pp-app'))await caches.delete(k)}catch(_){}location.reload()};
+$('#clr-core').onclick=async()=>{if(!confirm('Xoá cache lõi giả lập? Lần chơi tới sẽ tải lại lõi (vài chục MB).'))return;try{for(const k of await caches.keys())if(k==='pp-cdn-v1'||k==='pp-data-v1')await caches.delete(k)}catch(_){}toast('Đã xoá cache lõi');appInfo()};
+document.querySelector('[data-t=tools]').addEventListener('click',appInfo);
+if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.addEventListener('updatefound',()=>toast('Có bản mới — sẽ dùng ở lần mở tiếp theo')));
+{const tp=new URLSearchParams(location.search).get('tab'),b=tp&&document.querySelector('.tabs [data-t='+tp+']');if(b)b.click()}
+
+
+async function csoUI(b,title){const m=modal('<b>Đang nén '+esc(title)+'</b><p class="mut">Giữ màn hình sáng, đừng chuyển app. Có thể mất vài phút.</p><progress id="mp" value="0" max="1"></progress><div id="mt" class="sm"></div>');lockWake();
+ try{await loadPako();const t0=Date.now(),o=await toCSO(b,v=>{const p=m.querySelector('#mp');if(p){p.value=v;m.querySelector('#mt').textContent=(v*100|0)+'%'}},x=>pako.deflateRaw(x,{level:5}));return{o,sec:Math.round((Date.now()-t0)/1000)}}finally{m.remove()}}
+let zipping=false;
+async function compressLib(id){if(zipping)return toast('Đang nén một game khác');zipping=true;
+ try{const g=await rq('g','readonly',s=>s.get(id)),b=await rq('b','readonly',s=>s.get(id));if(!b)throw new Error('Không đọc được file');
+  const{o,sec}=await csoUI(b,g.name),nm=g.name.replace(/\.iso$/i,'.cso'),nid=await addG(o,nm);
+  if(confirm('Đã nén '+(g.size/1048576|0)+' → '+(o.size/1048576|0)+' MB ('+sec+' giây). Xoá bản ISO gốc để tiết kiệm dung lượng?')){await rq('g','readwrite',s=>s.delete(id));await rq('b','readwrite',s=>s.delete(id))}
+  fresh(nid)}
+ catch(e){console.error('compressLib',e);toast('Lỗi nén: '+e.message)}finally{zipping=false}}
+
+/* ---------- Khởi động ---------- */
+render();lib();storage();
+$('#tip').textContent='Hỗ trợ PSP, Game Boy, Game Boy Color, GBA. PSP hay văng do hết RAM: nhấn ⇩ cạnh game để nén CSO và chọn cấu hình “Ít RAM”.'+(isIOS?' Trên iPhone nên dùng cấu hình "Tiết kiệm pin".':'');
+</script>
+</body>
+</html>
