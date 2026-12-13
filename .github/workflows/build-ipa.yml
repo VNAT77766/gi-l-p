@@ -11,7 +11,7 @@ jobs:
       - name: Cài XcodeGen
         run: brew install xcodegen
       - name: Tạo dự án Xcode
-        run: xcodegen generate
+        run: cd PSPPocket && xcodegen generate
       - name: Build (không ký)
         run: |
           xcodebuild -project PSPPocket.xcodeproj -scheme PSPPocket -configuration Release \
